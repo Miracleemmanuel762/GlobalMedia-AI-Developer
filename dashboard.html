@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — DISCIPLINE</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .dashboard-wrap { width: min(100% - 32px, 1000px); margin: 48px auto; }
+    .dashboard-top { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:28px; }
+    .profile-card, .stat-card, .notice-card { background:#111a2b; border:1px solid rgba(255,255,255,.09); border-radius:16px; padding:22px; }
+    .profile-card { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; margin:24px 0; }
+    .profile-name { margin:6px 0; font-size:1.5rem; }
+    .muted { color:#9aa9bd; overflow-wrap:anywhere; }
+    .dashboard-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin:22px 0; }
+    .stat-number { font-size:2rem; font-weight:700; margin:8px 0 0; }
+    .dashboard-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
+    .small-label { color:#9aa9bd; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; }
+    .status-message { color:#9aa9bd; margin-top:16px; }
+    .logout-button { cursor:pointer; border:1px solid rgba(255,255,255,.2); background:transparent; color:inherit; border-radius:10px; padding:11px 16px; }
+    .logout-button:hover { border-color:#3b9cff; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">D</span>
+      <span>DISCIPLINE<span class="brand-dot">.</span></span>
+    </a>
+    <span class="header-link">STUDENT SPACE</span>
+  </header>
+
+  <main class="dashboard-wrap">
+    <div class="dashboard-top">
+      <div>
+        <p class="eyebrow">YOUR LEARNING SPACE</p>
+        <h1>Welcome back.</h1>
+        <p class="muted">Your learning journey continues here.</p>
+      </div>
+      <button class="logout-button" id="logout-button" type="button">Log out</button>
+    </div>
+
+    <section class="profile-card" aria-live="polite">
+      <div>
+        <p class="small-label">Student profile</p>
+        <h2 class="profile-name" id="student-name">Loading profile...</h2>
+        <p class="muted" id="student-email">Checking your account...</p>
+      </div>
+      <div>
+        <p class="small-label">Account type</p>
+        <strong id="student-role">—</strong>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="stat-card">
+        <p class="small-label">Enrolled courses</p>
+        <p class="stat-number">0</p>
+        <p class="muted">Courses will appear here.</p>
+      </article>
+      <article class="stat-card">
+        <p class="small-label">Completed lessons</p>
+        <p class="stat-number">0</p>
+        <p class="muted">Your completed lessons will be tracked here.</p>
+      </article>
+      <article class="stat-card">
+        <p class="small-label">Learning progress</p>
+        <p class="stat-number">0%</p>
+        <p class="muted">Progress tracking is the next development step.</p>
+      </article>
+    </section>
+
+    <section class="notice-card">
+      <strong>Your learning space is being prepared.</strong>
+      <p class="muted">Your account is connected. Course enrolment, lesson access, assignments and progress tracking will be activated as we build the learning system.</p>
+      <p class="status-message" id="dashboard-message">Loading your student information...</p>
+    </section>
+
+    <div class="dashboard-actions">
+      <a class="button button-primary" href="classroom.html">Go to classroom</a>
+      <a class="button button-secondary" href="progress.html">View progress</a>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

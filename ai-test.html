@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DISCIPLINE | AI Teacher Test</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 22px; background: #080d18; color: #eef4ff; font-family: Arial, sans-serif; }
+    main { max-width: 760px; margin: 30px auto; background: #111a2b; border: 1px solid #263753; border-radius: 16px; padding: 22px; }
+    h1 { margin-top: 0; color: #3b9cff; }
+    p { color: #aebbd0; line-height: 1.6; }
+    textarea { width: 100%; min-height: 115px; padding: 14px; border-radius: 10px; border: 1px solid #344966; background: #080d18; color: white; font: inherit; resize: vertical; }
+    button { margin-top: 12px; border: 0; border-radius: 9px; padding: 12px 20px; background: #3b9cff; color: #06101f; font-weight: bold; }
+    button:disabled { opacity: .6; }
+    #reply { white-space: pre-wrap; line-height: 1.65; background: #080d18; border: 1px solid #263753; border-radius: 10px; padding: 16px; margin-top: 18px; min-height: 70px; }
+    .small { font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>DISCIPLINE AI Teacher</h1>
+    <p>This is a temporary connection test. Sign in to DISCIPLINE first, then open this page on your deployed website.</p>
+    <p class="small">Current test lesson: Introduction to Web Development · HTML stage</p>
+    <textarea id="question" placeholder="Ask your AI teacher a Web Development question..."></textarea>
+    <button id="ask-button" type="button">Ask the AI Teacher</button>
+    <div id="reply">The AI teacher's response will appear here.</div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/teacher-client.js"></script>
+  <script>
+    const question = document.getElementById("question");
+    const button = document.getElementById("ask-button");
+    const replyBox = document.getElementById("reply");
+    const history = [];
+
+    button.addEventListener("click", async () => {
+      const message = question.value.trim();
+      if (!message) {
+        replyBox.textContent = "Please type a question first.";
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Teaching...";
+      replyBox.textContent = "The AI teacher is preparing a response...";
+
+      try {
+        const reply = await window.disciplineAskTeacher({
+          message,
+          history,
+          lessonContext: {
+            course: "Web Development From Scratch",
+            stage: "HTML — Structure of the Web",
+            title: "Introduction to Web Development"
+          }
+        });
+        history.push({ role: "user", text: message });
+        history.push({ role: "model", text: reply });
+        replyBox.textContent = reply;
+        question.value = "";
+      } catch (error) {
+        replyBox.textContent = error.message;
+      } finally {
+        button.disabled = false;
+        button.textContent = "Ask the AI Teacher";
+      }
+    });
+  </script>
+</body>
+</html>
